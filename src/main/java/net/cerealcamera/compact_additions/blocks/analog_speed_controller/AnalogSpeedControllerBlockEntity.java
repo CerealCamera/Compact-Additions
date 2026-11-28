@@ -56,7 +56,10 @@ public class AnalogSpeedControllerBlockEntity extends ClutchBlockEntity {
 
     @Override
     public float getRotationSpeedModifier(Direction face) {
-        return hasSource() ? face != getSourceFacing() ? targetSpeed.value / getSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15 : 1 : 1;
+        if (hasSource())
+            if (face != getSourceFacing())
+                return targetSpeed.value / getTheoreticalSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15;
+        return 1;
     }
 
     private static class ControllerValueBoxTransform extends ValueBoxTransform.Sided {

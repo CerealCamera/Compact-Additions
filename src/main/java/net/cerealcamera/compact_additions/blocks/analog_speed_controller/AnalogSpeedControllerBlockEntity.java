@@ -2,6 +2,7 @@ package net.cerealcamera.compact_additions.blocks.analog_speed_controller;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.RotationPropagator;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.motor.KineticScrollValueBehaviour;
 import com.simibubi.create.content.kinetics.transmission.ClutchBlockEntity;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
@@ -56,9 +57,11 @@ public class AnalogSpeedControllerBlockEntity extends ClutchBlockEntity {
 
     @Override
     public float getRotationSpeedModifier(Direction face) {
-        if (hasSource())
-            if (face != getSourceFacing())
-                return targetSpeed.value / getTheoreticalSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15;
+        if (hasSource() && face != getSourceFacing()) {
+            KineticBlockEntity sourceKinetic = (KineticBlockEntity) getLevel().getBlockEntity(source);
+            return targetSpeed.value / sourceKinetic.getTheoreticalSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15;
+        }
+
         return 1;
     }
 

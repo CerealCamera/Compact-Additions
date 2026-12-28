@@ -59,7 +59,8 @@ public class AnalogSpeedControllerBlockEntity extends ClutchBlockEntity {
     public float getRotationSpeedModifier(Direction face) {
         if (hasSource() && face != getSourceFacing()) {
             KineticBlockEntity sourceKinetic = (KineticBlockEntity) getLevel().getBlockEntity(source);
-            return targetSpeed.value / sourceKinetic.getTheoreticalSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15;
+            if (sourceKinetic != null)
+                return targetSpeed.value / sourceKinetic.getTheoreticalSpeed() * getBlockState().getValue(AnalogSpeedControllerBlock.POWER) / 15;
         }
 
         return 1;
